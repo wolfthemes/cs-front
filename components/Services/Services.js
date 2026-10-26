@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import classNames from 'classnames/bind';
 import styles from './Services.module.scss';
 import { useCopy } from '../../lib/i18n';
+import brandText from '../../lib/brandText';
 import { scrollTo } from '../../lib/scroll';
 import { track } from '../../lib/track';
 import { WorkStrip } from '../WorkStrip';
@@ -116,7 +117,7 @@ export default function Services() {
 				<section id="services" className={cx('hero')}>
 					<p className={cx('eyebrow')}>{c.hero.eyebrow}</p>
 					<h1 className={cx('hero-title')}>{c.hero.title}</h1>
-					<p className={cx('hero-lead')}>{c.hero.lead}</p>
+					<p className={cx('hero-lead')}>{brandText(c.hero.lead)}</p>
 					<p className={cx('audience')}>{c.audience}</p>
 					<div className={cx('actions')}>
 						<Link

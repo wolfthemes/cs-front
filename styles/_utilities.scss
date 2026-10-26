@@ -23,3 +23,26 @@
 		clip: auto;
 	}
 }
+
+// Brand words inside running text (see lib/brandText.js); matches the home hero.
+.brand-wordpress {
+	display: inline-block;
+	font-family: var(--font-eb-garamond), serif;
+	font-weight: 400;
+	font-size: 1.08em;
+	line-height: 1;
+	vertical-align: -0.02em;
+	color: $c-base;
+}
+
+.brand-wolfthemes {
+	display: inline-block;
+	font-family: Sickamore, var(--font-eb-garamond), serif;
+	font-weight: 400;
+	font-size: 1.08em;
+	line-height: 1;
+	position: relative;
+	top: -2px;
+	vertical-align: -0.06em;
+	color: $c-base;
+}

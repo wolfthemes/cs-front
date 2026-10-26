@@ -67,7 +67,17 @@ $solid: #151515;
 	color: $c-base;
 }
 
-.hero-lead,
+.hero-lead {
+	margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+	max-width: 26em;
+	text-wrap: pretty;
+	font-size: clamp(1.25rem, 2.05vw, 1.85rem);
+	line-height: 1.42;
+	letter-spacing: -0.01em;
+	font-weight: fw(medium);
+	color: rgba(255, 255, 255, 0.7);
+}
+
 .lead {
 	margin: clamp(1.25rem, 3vw, 2rem) 0 0;
 	max-width: 52ch;

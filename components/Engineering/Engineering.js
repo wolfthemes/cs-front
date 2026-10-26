@@ -7,6 +7,7 @@ import { StatBand } from '../StatBand';
 import { WorkStrip } from '../WorkStrip';
 import { LayersIcon, GaugeIcon, PipelineIcon, PackageIcon, SparklesIcon, ArrowIcon } from './icons';
 import { useCopy } from '../../lib/i18n';
+import brandText from '../../lib/brandText';
 import { track } from '../../lib/track';
 
 let cx = classNames.bind(styles);
@@ -47,7 +48,7 @@ export default function Engineering() {
 							</span>
 						))}
 					</h1>
-					<p className={cx('hero-lead')}>{c.hero.lead}</p>
+					<p className={cx('hero-lead')}>{brandText(c.hero.lead)}</p>
 					<div className={cx('actions')}>
 						<Link
 							className={cx('primary')}
