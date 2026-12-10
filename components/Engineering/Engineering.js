@@ -87,7 +87,7 @@ export default function Engineering() {
 			</section>
 
 			<div className={cx('inset')}>
-				<StatBand labels={c.stats} compact />
+				<StatBand labels={c.stats} compact href="https://themeforest.net/user/wolf-themes" />
 			</div>
 
 			<section className={cx('section')} data-reveal>
