@@ -9,10 +9,9 @@ import styles from './Header.module.scss';
 
 let cx = classNames.bind(styles);
 
-// Fixed four-item menu. `cta` items are always highlighted (see NavigationMenu).
+// Fixed three-item menu. `cta` items are always highlighted (see NavigationMenu).
 const NAV = [
 	{ key: 'home', path: '/' },
-	{ key: 'services', path: '/services' },
 	{ key: 'engineering', path: '/engineering' },
 	{ key: 'contact', path: '/contact', cta: true },
 ];

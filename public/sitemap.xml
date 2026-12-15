@@ -7,12 +7,6 @@
 <xhtml:link rel="alternate" hreflang="x-default" href="https://constantin.saguin.com/"/>
 </url>
 <url>
-<loc>https://constantin.saguin.com/services</loc>
-<xhtml:link rel="alternate" hreflang="en" href="https://constantin.saguin.com/services"/>
-<xhtml:link rel="alternate" hreflang="fr" href="https://constantin.saguin.com/fr/services"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://constantin.saguin.com/services"/>
-</url>
-<url>
 <loc>https://constantin.saguin.com/engineering</loc>
 <xhtml:link rel="alternate" hreflang="en" href="https://constantin.saguin.com/engineering"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://constantin.saguin.com/fr/engineering"/>
@@ -29,12 +23,6 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://constantin.saguin.com/"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://constantin.saguin.com/fr"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://constantin.saguin.com/"/>
-</url>
-<url>
-<loc>https://constantin.saguin.com/fr/services</loc>
-<xhtml:link rel="alternate" hreflang="en" href="https://constantin.saguin.com/services"/>
-<xhtml:link rel="alternate" hreflang="fr" href="https://constantin.saguin.com/fr/services"/>
-<xhtml:link rel="alternate" hreflang="x-default" href="https://constantin.saguin.com/services"/>
 </url>
 <url>
 <loc>https://constantin.saguin.com/fr/engineering</loc>

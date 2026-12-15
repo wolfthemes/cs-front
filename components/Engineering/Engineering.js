@@ -142,18 +142,6 @@ export default function Engineering() {
 						<ArrowIcon className={cx('arrow')} />
 					</Link>
 				</div>
-				<p className={cx('note')}>
-					{c.final.client}{' '}
-					<Link
-						className={cx('link')}
-						href="/services"
-						onClick={() =>
-							track('cta_click', { location: 'engineering_final', target: 'services' })
-						}
-					>
-						{c.final.clientCta}
-					</Link>
-				</p>
 			</section>
 		</div>
 	);

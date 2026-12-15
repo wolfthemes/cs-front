@@ -10,7 +10,6 @@ import {
 	GalleryBanner,
 	Statement,
 	CaseStudies,
-	Paths,
 	Contact,
 	SEO,
 	TrailBackground,
@@ -45,7 +44,6 @@ export default function Component() {
 				<GalleryBanner />
 				<Statement />
 				<CaseStudies />
-				<Paths />
 				<Contact />
 			</Main>
 			<Footer title={siteTitle} menuItems={footerMenu} />

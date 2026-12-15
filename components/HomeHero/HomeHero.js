@@ -227,10 +227,10 @@ export default function HomeHero() {
 					<div className={cx('cta')}>
 						<Link
 							className={cx('cta-button')}
-							href="/services"
-							onClick={() => track('cta_click', { location: 'hero', target: 'services' })}
+							href="/engineering"
+							onClick={() => track('cta_click', { location: 'hero', target: 'engineering' })}
 						>
-							<span className={cx('cta-label')}>{hero.cta}</span>
+							<span className={cx('cta-label')}>{hero.pro}</span>
 							<svg
 								className={cx('cta-arrow')}
 								width="16"
@@ -247,13 +247,6 @@ export default function HomeHero() {
 									strokeLinejoin="round"
 								/>
 							</svg>
-						</Link>
-						<Link
-							className={cx('cta-button', 'cta-secondary')}
-							href="/engineering"
-							onClick={() => track('cta_click', { location: 'hero', target: 'engineering' })}
-						>
-							<span className={cx('cta-label')}>{hero.pro}</span>
 						</Link>
 					</div>
 				</div>

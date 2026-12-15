@@ -29,9 +29,9 @@ function Thumb({ image, alt }) {
 // each linking to its case study. `details` adds the excerpt and tech tags under
 // each card (Engineering page). Renders nothing until (and unless) the works
 // load, so a WP hiccup never leaves an empty heading.
-export default function WorkStrip({ details = false, location = 'services_work' }) {
-	const { services } = useCopy();
-	const c = services.work;
+export default function WorkStrip({ details = false, location = 'work' }) {
+	const { work } = useCopy();
+	const c = work;
 	// Same fallback as CaseStudies: if `workSkills` isn't in the schema the detailed
 	// query errors, so fall back to the skills-free one (cards just lose their tags).
 	const detailed = useQuery(WorkStrip.detailQuery, { skip: !details });
