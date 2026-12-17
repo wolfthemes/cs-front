@@ -22,7 +22,7 @@
 	display: flex;
 	flex-direction: column;
 	gap: clamp(1.25rem, 2.5vw, 2rem);
-	max-width: min(60rem, 100%);
+	max-width: 100%;
 }
 
 .bottom {
@@ -42,7 +42,13 @@
 
 .title {
 	margin: 0;
-	font-size: clamp(3rem, 6.5vw, 6rem);
+	font-size: clamp(3rem, 6vw, 6rem);
+
+	// One line whenever the viewport can hold it (title is ~24 characters).
+	@media (width >= 48rem) {
+		white-space: nowrap;
+	}
+
 	line-height: 1;
 	letter-spacing: -0.03em;
 	font-weight: fw(bold);
@@ -256,11 +262,23 @@
 	letter-spacing: -0.01em;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: opacity 0.2s ease-out;
+	transition:
+		background-color 0.2s ease-out,
+		color 0.2s ease-out,
+		box-shadow 0.2s ease-out;
 
 	&:hover,
-	&:focus {
-		opacity: 0.85;
+	&:focus-visible {
+		background-color: $c-accent;
+		color: #0d0d0d;
+
+		.cta-down > span:first-child {
+			transform: translateY(100%);
+		}
+
+		.cta-down > span:last-child {
+			transform: translateY(0);
+		}
 
 		.cta-arrow {
 			transform: translateX(0.2rem);
@@ -275,7 +293,56 @@
 
 	&:hover,
 	&:focus-visible {
-		box-shadow: inset 0 0 0 1px $c-base;
+		background-color: transparent;
+		color: $c-accent;
+		box-shadow: inset 0 0 0 1px $c-accent;
+	}
+}
+
+// Download arrow: on hover the visible arrow drops out the bottom while a
+// hidden twin drops in from the top.
+.cta-down {
+	position: relative;
+	display: inline-block;
+	width: 1em;
+	height: 1.2em;
+	overflow: hidden;
+	line-height: 1.2em;
+	text-align: center;
+
+	> span {
+		position: absolute;
+		inset: 0;
+		transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	> span:last-child {
+		transform: translateY(-100%);
+	}
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	font-size: fs(sm);
+	opacity: 0;
+	animation: fade-in-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+	animation-delay: 1.15s;
+
+	a {
+		color: $c-base;
+		text-decoration: underline;
+		text-decoration-color: rgba(255, 255, 255, 0.4);
+		text-underline-offset: 4px;
+
+		&:hover,
+		&:focus-visible {
+			color: $c-accent;
+		}
 	}
 }
 

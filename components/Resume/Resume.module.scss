@@ -1,0 +1,169 @@
+@import 'styles/breakpoints';
+@import 'styles/tokens';
+
+$muted: rgba(255, 255, 255, 0.62);
+$rule: rgba(255, 255, 255, 0.12);
+$mono: var(--font-geist-mono), monospace;
+
+.component {
+	margin: 0 auto;
+	padding: 0 var(--wpe--container--padding-x, 1.5rem);
+	max-width: var(--wpe--container--max-width);
+}
+
+.eyebrow {
+	margin: 0 0 1.25rem;
+	color: $c-accent;
+	font-size: fs(md);
+}
+
+.section {
+	scroll-margin-top: 4rem;
+	padding-top: clamp(3rem, 8vw, 6rem);
+	padding-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.h2 {
+	margin: 0 0 3rem;
+	font-size: clamp(2rem, 4vw, 3rem);
+	font-weight: fw(bold);
+	letter-spacing: -0.03em;
+}
+
+// Experience: dates | rail | content. The rail fills and a dot travels down it
+// with scroll (--p set from JS); jobs light up as the dot reaches them.
+.timeline {
+	--rail: 5px;
+
+	position: relative;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+
+	@media (width >= 800px) {
+		--rail: 13.75rem;
+	}
+
+	// Track runs from the first stop to the last: accent up to --p, dim after.
+	&::before {
+		content: '';
+		position: absolute;
+		top: var(--y0, 0);
+		height: var(--len, 0);
+		left: var(--rail);
+		width: 2px;
+		margin-left: -1px;
+		background: linear-gradient(
+			to bottom,
+			$c-accent calc(var(--p, 0) * 100%),
+			rgba(255, 255, 255, 0.14) calc(var(--p, 0) * 100%)
+		);
+	}
+
+	// Travelling dot, centred on the rail; it sits on the first stop at p=0 and
+	// on the last stop at p=1.
+	&::after {
+		content: '';
+		position: absolute;
+		top: calc(var(--y0, 0px) + var(--p, 0) * var(--len, 0px));
+		left: var(--rail);
+		width: 14px;
+		height: 14px;
+		margin: -7px 0 0 -7px;
+		border-radius: 50%;
+		background: $c-accent;
+		box-shadow: 0 0 0 6px rgba(255, 199, 107, 0.18);
+	}
+}
+
+.job {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 0.5rem;
+	padding: 0 0 3.5rem 2rem;
+
+	// Static stop on the rail.
+	&::before {
+		content: '';
+		position: absolute;
+		box-sizing: border-box;
+		top: 6px;
+		left: calc(var(--rail) - 5.5px);
+		width: 11px;
+		height: 11px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50%;
+		background: #0d0d0d;
+		transition: border-color 0.3s, background-color 0.3s;
+	}
+
+	@media (width >= 800px) {
+		grid-template-columns: 12rem 1fr;
+		gap: 3.5rem;
+		padding-left: 0;
+	}
+}
+
+.reached {
+	&::before {
+		border-color: $c-accent;
+		background: $c-accent;
+	}
+
+	.when {
+		color: $c-accent;
+	}
+
+	.role {
+		opacity: 1;
+	}
+}
+
+.when {
+	color: rgba(255, 255, 255, 0.45);
+	font-family: $mono;
+	font-size: fs(sm);
+	transition: color 0.3s;
+
+	@media (width >= 800px) {
+		text-align: right;
+	}
+}
+
+.role {
+	margin: 0 0 1rem;
+	font-size: fs(lg);
+	font-weight: fw(bold);
+	letter-spacing: -0.02em;
+	opacity: 0.7;
+	transition: opacity 0.3s;
+
+	span {
+		color: $muted;
+		font-weight: fw(medium);
+	}
+}
+
+.points {
+	padding-left: 1.25rem;
+	margin: 0;
+	color: rgba(255, 255, 255, 0.8);
+	font-size: fs(base);
+	line-height: 1.6;
+
+	li + li {
+		margin-top: 0.4rem;
+	}
+}
+
+.start {
+	padding-bottom: 0;
+	color: $muted;
+	font-size: fs(sm);
+
+	p {
+		margin: 0;
+	}
+}
+

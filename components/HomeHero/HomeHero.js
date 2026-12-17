@@ -2,10 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import className from 'classnames/bind';
 import styles from './HomeHero.module.scss';
 // import HeroCircle from './HeroCircle'; // ellipse disabled for now
-import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { ShuffleText, SplitLines } from '../../components';
 import { useCopy } from '../../lib/i18n';
 import { track } from '../../lib/track';
+import RESUME, { EMAIL, LINKS, CV } from '../Resume/copy';
 
 let cx = className.bind(styles);
 
@@ -102,6 +103,8 @@ function Stat({ value, decimals, suffix, label, started }) {
 
 export default function HomeHero() {
 	const { hero } = useCopy();
+	const { locale } = useRouter();
+	const resume = RESUME[locale] ?? RESUME.en;
 	const statsRef = useRef(null);
 	// One observer for the whole stats row: `started` triggers all three counters,
 	// `statsDone` (below) gates the "engineering" shuffle after they land.
@@ -225,30 +228,36 @@ export default function HomeHero() {
 			<div className={cx('bottom')}>
 				<div className={cx('bottom-left')}>
 					<div className={cx('cta')}>
-						<Link
+						<a
 							className={cx('cta-button')}
-							href="/engineering"
-							onClick={() => track('cta_click', { location: 'hero', target: 'engineering' })}
+							href={CV[locale] ?? CV.en}
+							target="_blank"
+							rel="noopener noreferrer"
+							onClick={() => track('cv_download', { location: 'hero' })}
 						>
-							<span className={cx('cta-label')}>{hero.pro}</span>
-							<svg
-								className={cx('cta-arrow')}
-								width="16"
-								height="16"
-								viewBox="0 0 16 16"
-								fill="none"
-								aria-hidden="true"
-							>
-								<path
-									d="M3.5 8h9M8.5 4l4 4-4 4"
-									stroke="currentColor"
-									strokeWidth="1.5"
-									strokeLinecap="round"
-									strokeLinejoin="round"
-								/>
-							</svg>
-						</Link>
+							<span className={cx('cta-label')}>{resume.hero.cv}</span>
+							<span className={cx('cta-down')} aria-hidden="true">
+								<span>↓</span>
+								<span>↓</span>
+							</span>
+						</a>
+						<a
+							className={cx('cta-button', 'cta-secondary')}
+							href={`mailto:${EMAIL}`}
+							onClick={() => track('cta_click', { location: 'hero', target: 'email' })}
+						>
+							{EMAIL}
+						</a>
 					</div>
+					<ul className={cx('links')}>
+						{LINKS.map(([label, href]) => (
+							<li key={label}>
+								<a href={href} target="_blank" rel="noopener noreferrer">
+									{label} <span aria-hidden="true">↗</span>
+								</a>
+							</li>
+						))}
+					</ul>
 				</div>
 
 				<div className={cx('stats')} ref={statsRef}>

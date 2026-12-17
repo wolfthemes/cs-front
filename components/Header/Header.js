@@ -2,43 +2,42 @@ import { useEffect, useState } from 'react';
 import classNames from 'classnames/bind';
 import Link from 'next/link';
 import { Container, NavigationMenu, SkipNavigationLink } from '../../components';
-import { onScrollFrame } from '../../lib/scroll';
+import { onScrollFrame, scrollTo } from '../../lib/scroll';
 import { useRouter } from 'next/router';
-import { useCopy } from '../../lib/i18n';
+import COPY from '../Resume/copy';
 import styles from './Header.module.scss';
 
 let cx = classNames.bind(styles);
 
-// Fixed three-item menu. `cta` items are always highlighted (see NavigationMenu).
+// One-page anchors (prefixed with / so they also work from non-home pages).
 const NAV = [
-	{ key: 'home', path: '/' },
-	{ key: 'engineering', path: '/engineering' },
-	{ key: 'contact', path: '/contact', cta: true },
+	{ key: 'parcours', path: '/#parcours' },
+	{ key: 'skills', path: '/#playground' },
+	{ key: 'work', path: '/#case-studies' },
+	{ key: 'about', path: '/#about' },
+	{ key: 'contact', path: '/#contact' },
 ];
 
 export default function Header({ title = 'Headless by WP Engine' }) {
 	const [isNavShown, setIsNavShown] = useState(false);
-	// Sticky menu that tucks away while scrolling down and returns on scroll up.
-	const [hidden, setHidden] = useState(false);
+	// Always-visible sticky menu (one-page navigation); gains a blurred backdrop once scrolled.
 	const [stuck, setStuck] = useState(false);
 
-	useEffect(
-		() =>
-			onScrollFrame((y, velocity) => {
-				if (y < 80) {
-					setStuck(false);
-					setHidden(false);
-					return;
-				}
-				setStuck(true);
-				// Ignore tiny jitters so it doesn't flicker.
-				if (velocity > 2) setHidden(true);
-				else if (velocity < -2) setHidden(false);
-			}),
-		[]
-	);
-	const { locale, asPath } = useRouter();
-	const { nav } = useCopy();
+	useEffect(() => onScrollFrame((y) => setStuck(y >= 80)), []);
+	const { locale, asPath, pathname } = useRouter();
+
+	// On the one-pager, glide to the section instead of letting the browser jump:
+	// an instant jump skips past the reveal animations and makes them flash.
+	const handleNavClick = (item, event) => {
+		setIsNavShown(false);
+		const id = item.path?.split('#')[1];
+		const target = id && pathname === '/' ? document.getElementById(id) : null;
+		if (!target) return;
+		event.preventDefault();
+		scrollTo(target, { duration: 1.2 });
+		window.history.pushState(null, '', `#${id}`);
+	};
+	const nav = (COPY[locale] ?? COPY.en).nav;
 	const other = locale === 'fr' ? 'en' : 'fr';
 	const items = NAV.map((item) => ({
 		...item,
@@ -52,7 +51,7 @@ export default function Header({ title = 'Headless by WP Engine' }) {
 	}));
 
 	return (
-		<header className={cx('component', { hidden, stuck })}>
+		<header className={cx('component', { stuck })}>
 			<SkipNavigationLink />
 			<Container>
 				<div className={cx('navbar')}>
@@ -74,6 +73,7 @@ export default function Header({ title = 'Headless by WP Engine' }) {
 					<NavigationMenu
 						className={cx(['primary-navigation', isNavShown ? 'show' : undefined])}
 						menuItems={items}
+						onItemClick={handleNavClick}
 					/>
 					{/* NEXT_LOCALE records the explicit choice so geo redirect (proxy.js) stops overriding it. */}
 					<Link

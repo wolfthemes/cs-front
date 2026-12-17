@@ -7,22 +7,18 @@ import {
 	Main,
 	NavigationMenu,
 	HomeHero,
-	GalleryBanner,
-	Statement,
+	ResumeExperience,
+	Playground,
 	CaseStudies,
+	Statement,
 	Contact,
 	SEO,
-	TrailBackground,
-	// VideoScrollBackground, // statue scroll video, parked: see /lab/bg for the shader alternative
 } from '../components';
 
 export default function Component() {
-	const { data } = useQuery(Component.query, {
-		variables: Component.variables(),
-	});
+	const { data } = useQuery(Component.query, { variables: Component.variables() });
 
-	const { title: siteTitle, description: siteDescription } = data?.generalSettings;
-	const primaryMenu = data?.headerMenuItems?.nodes ?? [];
+	const siteTitle = data?.generalSettings?.title;
 	const footerMenu = data?.footerMenuItems?.nodes ?? [];
 
 	return (
@@ -30,20 +26,13 @@ export default function Component() {
 			{/* Home uses the site-level SEO defaults so the title/description match
 			    the canonical resume metadata rather than the bare WP site title. */}
 			<SEO />
-			{/* Fixed video backdrop, scrubbed frame-by-frame by whole-page scroll.
-			    Fixed at z-index -1, so it sits behind every section; GrainOverlay
-			    (max z-index, screen blend) composites over it. */}
-			{/* <VideoScrollBackground fixed src="/video/hero-scroll.mp4" /> */}
-			<TrailBackground />
-			<Header title={siteTitle} description={siteDescription} menuItems={primaryMenu} />
-			{/* Transparent so the fixed video backdrop shows through. Main paints
-			    an opaque black by default (also on body), which would hide the
-			    z-index:-1 video; the front page lets the footage be the ground. */}
-			<Main style={{ backgroundColor: 'transparent' }}>
+			<Header title={siteTitle} />
+			<Main>
 				<HomeHero />
-				<GalleryBanner />
-				<Statement />
+				<ResumeExperience />
+				<Playground />
 				<CaseStudies />
+				<Statement />
 				<Contact />
 			</Main>
 			<Footer title={siteTitle} menuItems={footerMenu} />
@@ -54,14 +43,9 @@ export default function Component() {
 Component.query = gql`
 	${BlogInfoFragment}
 	${NavigationMenu.fragments.entry}
-	query GetPageData($headerLocation: MenuLocationEnum, $footerLocation: MenuLocationEnum) {
+	query GetPageData($footerLocation: MenuLocationEnum) {
 		generalSettings {
 			...BlogInfoFragment
-		}
-		headerMenuItems: menuItems(where: { location: $headerLocation }) {
-			nodes {
-				...NavigationMenuItemFragment
-			}
 		}
 		footerMenuItems: menuItems(where: { location: $footerLocation }) {
 			nodes {
@@ -71,9 +55,4 @@ Component.query = gql`
 	}
 `;
 
-Component.variables = () => {
-	return {
-		headerLocation: MENUS.PRIMARY_LOCATION,
-		footerLocation: MENUS.FOOTER_LOCATION,
-	};
-};
+Component.variables = () => ({ footerLocation: MENUS.FOOTER_LOCATION });

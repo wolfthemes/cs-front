@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import className from 'classnames/bind';
 import styles from './Contact.module.scss';
 import { useCopy } from '../../lib/i18n';
 import { track } from '../../lib/track';
+import { EMAIL } from '../Resume/copy';
 
 let cx = className.bind(styles);
 
@@ -138,9 +138,9 @@ export default function Contact() {
 				</p>
 
 				<div className={cx('actions', 'reveal')} style={{ transitionDelay: `${actionsDelay}s` }}>
-					<Link
+					<a
 						className={cx('primary')}
-						href="/contact"
+						href={`mailto:${EMAIL}`}
 						onClick={() => track('cta_click', { location: 'home_contact' })}
 					>
 						<span className={cx('primary-label')}>{contact.cta}</span>
@@ -160,7 +160,7 @@ export default function Contact() {
 								strokeLinejoin="round"
 							/>
 						</svg>
-					</Link>
+					</a>
 				</div>
 			</div>
 		</section>
