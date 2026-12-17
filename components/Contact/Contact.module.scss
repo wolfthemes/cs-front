@@ -46,65 +46,6 @@ $edge: 1rem; // matches Header and HomeHero side padding
 	color: rgba(255, 255, 255, 0.7);
 }
 
-.actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1.25rem 1.75rem;
-	margin-top: clamp(2rem, 4vw, 3rem);
-}
-
-// Matches the hero "Let's connect" button (.cta-button) for consistency.
-.primary {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.7rem 1.6rem;
-	border-radius: 100px;
-	background-color: $c-base;
-	color: $c-ink;
-	font-weight: fw(medium);
-	letter-spacing: -0.01em;
-	text-decoration: none;
-	white-space: nowrap;
-	transition: opacity 0.2s ease-out;
-
-	&:hover,
-	&:focus-visible {
-		opacity: 0.85;
-
-		.primary-arrow {
-			transform: translateX(0.2rem);
-		}
-	}
-}
-
-.primary-arrow {
-	flex-shrink: 0;
-	transition: transform 0.2s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.primary-arrow {
-		transition: none;
-	}
-}
-
-// Plain-text address beside the button — copyable, not a competing button.
-.email {
-	font-family: var(--font-geist-mono), monospace;
-	font-size: fs(sm);
-	color: rgba(255, 255, 255, 0.6);
-	text-decoration: none;
-	text-underline-offset: 4px;
-
-	&:hover,
-	&:focus-visible {
-		color: $c-base;
-		text-decoration: underline;
-	}
-}
-
 // Each title line is its own block so they can reveal one after another.
 .title-line {
 	display: block;

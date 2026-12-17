@@ -29,3 +29,4 @@ export { Contact } from './Contact';
 export { HomeHero } from './HomeHero';
 export { Statement } from './Statement';
 export { Playground } from './Playground';
+export { ContactForm } from './ContactForm';

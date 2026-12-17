@@ -2,8 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import className from 'classnames/bind';
 import styles from './Contact.module.scss';
 import { useCopy } from '../../lib/i18n';
-import { track } from '../../lib/track';
-import { EMAIL } from '../Resume/copy';
+import { ContactForm } from '../ContactForm';
 
 let cx = className.bind(styles);
 
@@ -137,30 +136,8 @@ export default function Contact() {
 					{contact.lead}
 				</p>
 
-				<div className={cx('actions', 'reveal')} style={{ transitionDelay: `${actionsDelay}s` }}>
-					<a
-						className={cx('primary')}
-						href={`mailto:${EMAIL}`}
-						onClick={() => track('cta_click', { location: 'home_contact' })}
-					>
-						<span className={cx('primary-label')}>{contact.cta}</span>
-						<svg
-							className={cx('primary-arrow')}
-							width="16"
-							height="16"
-							viewBox="0 0 16 16"
-							fill="none"
-							aria-hidden="true"
-						>
-							<path
-								d="M3.5 8h9M8.5 4l4 4-4 4"
-								stroke="currentColor"
-								strokeWidth="1.5"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							/>
-						</svg>
-					</a>
+				<div className={cx('reveal')} style={{ transitionDelay: `${actionsDelay}s` }}>
+					<ContactForm />
 				</div>
 			</div>
 		</section>

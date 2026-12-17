@@ -6,7 +6,8 @@ import { useRouter } from 'next/router';
 import { ShuffleText, SplitLines } from '../../components';
 import { useCopy } from '../../lib/i18n';
 import { track } from '../../lib/track';
-import RESUME, { EMAIL, LINKS, CV } from '../Resume/copy';
+import { scrollTo } from '../../lib/scroll';
+import RESUME, { LINKS, CV } from '../Resume/copy';
 
 let cx = className.bind(styles);
 
@@ -102,7 +103,7 @@ function Stat({ value, decimals, suffix, label, started }) {
 }
 
 export default function HomeHero() {
-	const { hero } = useCopy();
+	const { hero, contact } = useCopy();
 	const { locale } = useRouter();
 	const resume = RESUME[locale] ?? RESUME.en;
 	const statsRef = useRef(null);
@@ -243,10 +244,16 @@ export default function HomeHero() {
 						</a>
 						<a
 							className={cx('cta-button', 'cta-secondary')}
-							href={`mailto:${EMAIL}`}
-							onClick={() => track('cta_click', { location: 'hero', target: 'email' })}
+							href="#contact"
+							onClick={(event) => {
+								track('cta_click', { location: 'hero', target: 'contact' });
+								const target = document.getElementById('contact');
+								if (!target) return;
+								event.preventDefault();
+								scrollTo(target, { duration: 1.2 });
+							}}
 						>
-							{EMAIL}
+							{contact.cta}
 						</a>
 					</div>
 					<ul className={cx('links')}>
